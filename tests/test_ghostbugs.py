@@ -1,6 +1,7 @@
 """Offline tests on small made-up samples."""
+import contextlib
 import datetime as dt
-import json
+import io
 import tempfile
 import unittest
 from pathlib import Path
@@ -36,7 +37,8 @@ class Run(unittest.TestCase):
 
         def check(ids, archived, tmp):
             return {i: {"cves": self.cve.get(i, []), "withdrawn": False, "summary": "", "github": i in self.cve, "done": working} for i in [*ids, *archived]}, {"github": working, "osv": working}
-        data = collect.run(self.dir, now, src, check)
+        with contextlib.redirect_stderr(io.StringIO()):  # keep the made-up failures out of the workflow's warnings
+            data = collect.run(self.dir, now, src, check)
         build.check(self.dir)
         return data
 

@@ -34,6 +34,7 @@ async function run(width) {
   assert.match(await page.textContent("#list .t >> nth=0"), /^<script>window\.hacked=1<\/script>/);
   assert.equal(await page.evaluate(() => window.hacked), undefined);
   await page.click("#list summary >> nth=0");
+  await page.waitForSelector("#list dl dt");  // filled when the card's open event arrives
   assert.match(await page.textContent("#list dl >> nth=0"), /Fixed in.*Found at.*Other IDs.*First seen.*Original/s);
   assert.ok(await sideways() <= 0, "sideways scrolling");
   if (shots) await page.screenshot({path: `${shots}/${width}.png`});

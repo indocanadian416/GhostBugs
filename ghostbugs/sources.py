@@ -362,6 +362,7 @@ def ossfuzz(today, tmp, mem):
 FLAW = re.compile(r"vulnerab|flaw|bypass|injection|overflow|unrestricted|sandbox|deseriali|traversal|use.after.free|\bRCE\b|poison|out.of.bounds", re.I)
 NOT_FLAW = re.compile(r"intended functionality|not a patched CVE|documents this feature|social engineering|persistence|clickfix", re.I)
 EXPLOIT_LINK = re.compile(r"exploit|poc\b|/blob/|/raw/|gist\.|packetstorm|0day|metasploit|proof.of.concept", re.I)
+ADVISORY_LINK = re.compile(r"advisor|security-update|securite|release-notes|bulletin", re.I)
 CUT = re.compile(r"\s+(?:(?:un|pre-?)?auth\w*|arbitrary|remote|command|code|sql|rce|sandbox|file|path|directory|stack|heap|buffer|deseriali\w*|local|privilege|session|autosave|json|\(?cve)\b.*", re.I)
 
 
@@ -376,8 +377,8 @@ def parse_metasploit(data, keep, skip):
         if "/persistence/" in full or "handler" in full or re.search(r"\bgeneric\b", m["name"], re.I) or full in skip or NOT_FLAW.search(everything) or not FLAW.search(everything):
             continue
         ids = ghsas(" ".join(refs))
-        urls = [https(r[4:]) for r in refs if r.startswith("URL-")]
-        repo = next((u for u in urls if re.fullmatch(r"https://github\.com/[\w.-]+/[\w.-]+/?", u) and not EXPLOIT_LINK.search(u)), "")
+        urls = sorted((https(r[4:]) for r in refs if r.startswith("URL-")), key=lambda u: not ADVISORY_LINK.search(u))  # security notices first
+        repo = next((u for u in urls if re.fullmatch(r"https://github\.com/(?!advisories/)[\w.-]+/[\w.-]+/?", u) and not EXPLOIT_LINK.search(u) and not CVE.search(u)), "")
         link = f"{repo.rstrip('/')}/security/advisories/{ids[0]}" if ids and repo else next((u for u in urls if u and not EXPLOIT_LINK.search(u) and u != repo), "")
         if not link:
             continue  # no advisory to point to
