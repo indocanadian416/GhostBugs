@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
@@ -30,7 +30,7 @@
   </div>
 
   <label class="run" for="run">What do you run?
-    <input id="run" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="nokogiri, grav, OpenBSD" aria-describedby="runhelp"></label>
+    <input id="run" type="text" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="nokogiri, grav, OpenBSD" aria-describedby="runhelp"></label>
   <p id="runhelp" class="dim">Type product names separated by commas. What you type stays in your browser.</p>
   <div id="filters" role="group" aria-label="Filter the list">
     <button type="button" data-f="all" aria-pressed="true">All</button>
