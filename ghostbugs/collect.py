@@ -97,8 +97,6 @@ def select(state, today, check, tmp):
             s = seen.setdefault(k, old or {"first": today.isoformat(), "base": state["sources"][r["src"]].get("first_ok") == today.isoformat(), "verified": False})
             s["verified"] = s["verified"] or all(facts[i]["done"] for i in look)
             s.update(product=r["product"], title=r["title"], link=r["link"], date=r["date"] or s.get("date") or s["first"], kind="published" if r["date"] else s.get("kind", "seen"))
-            if facts.get(k, {}).get("github") is not None:
-                s["github"] = facts[k]["github"]
             if facts.get(k, {}).get("summary"):
                 s["summary"] = facts[k]["summary"]
         out.append(r)
@@ -165,7 +163,6 @@ def card(group, seen):
     for r in group:
         sources.setdefault(r["src"], r["link"])
     all_keys = [k for r in group for k in r["keys"]]
-    ghsa = [k for k in all_keys if k.startswith("GHSA")]
     c = {"id": hashlib.sha256(min(all_keys).encode()).hexdigest()[:12], "product": products[0], "also": products[1:6], "title": top["title"],
          "date": min(r["date"] for r in dated) if dated else min(seen[k]["first"] for k in all_keys), "sev": top["sev"], "score": top["score"],
          "fixed": "; ".join(fixed[:3]) or "See the advisory", "ids": list(dict.fromkeys(i for r in group for i in r["ids"]))[:40],
@@ -173,7 +170,7 @@ def card(group, seen):
     if len(listed) > 1:
         c["flaws"] = [[f["title"], f["link"], f["sev"]] for f in listed]
     flags = {"seen": not dated, "exploit": any(r.get("exploit") for r in group), "nologin": any(r.get("nologin") for r in group), "fuzz": any(r.get("fuzz") for r in group),
-             "nogh": bool(ghsa) and all(seen[k].get("github") is False for k in ghsa), "pending": any(not seen[k]["verified"] for k in all_keys),
+             "pending": any(not seen[k]["verified"] for k in all_keys),
              "partial": any(r["partial"] for r in group), "base": all(seen[k]["base"] for k in all_keys)}
     return {**c, **{k: 1 for k, v in flags.items() if v}}
 

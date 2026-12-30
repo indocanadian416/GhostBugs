@@ -50,7 +50,6 @@
     if (c.nologin) add("No login needed", "warm");
     if (c.flaws) add(`${c.flaws.length} flaws fixed together`);
     if (c.fuzz) add("Found by automated testing");
-    if (c.nogh) add("Not in GitHub's database", "gh");
     if (c.pending) add("CVE check pending", "warm");
     return t;
   }
