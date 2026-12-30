@@ -1,0 +1,6 @@
+__pycache__/
+_site/
+databranch/
+node_modules/
+test-results/
+*.png

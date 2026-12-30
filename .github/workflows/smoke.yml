@@ -1,0 +1,23 @@
+# One browser test of the real page, started by hand: Chromium (Chrome, Edge), Firefox and WebKit (Safari, iPhone).
+name: Smoke test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the site from the saved data
+        run: |
+          pip install --quiet --only-binary :all: -r requirements.txt
+          git clone --quiet --depth 1 --branch data "https://github.com/${GITHUB_REPOSITORY}.git" databranch
+          python3 -m ghostbugs.build --data databranch --out _site
+      - run: npm install --no-save --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node tests/smoke.mjs ${{ matrix.browser }}

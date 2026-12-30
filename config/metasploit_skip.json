@@ -1,0 +1,6 @@
+{
+  "_note": "Metasploit modules that use a product's normal features with valid administrator access, so there is no flaw to list.",
+  "exploit/linux/http/portainer_authenticated_docker_rce": "The module says it abuses intended functionality.",
+  "exploit/linux/http/zimbra_admin_deployzimlet_rce": "The module says Zimbra documents this administrator feature.",
+  "exploit/linux/snmp/cisco_ios_xe_snmp_guestshell": "Needs valid SNMP write access and combines management features."
+}

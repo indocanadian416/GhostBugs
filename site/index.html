@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>GhostBugs: security flaws with no CVE number</title>
+<meta name="description" content="Real security flaws that have no CVE number, gathered from places few people check. Free, open source and updated automatically.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#list">Skip to the list</a>
+<header>
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path class="body" d="M24 4C14 4 8 11.500 8 21v22l5.400-4.500L18.700 43 24 38.500 29.300 43l5.300-4.500L40 43V21C40 11.500 34 4 24 4z"/><circle cx="18" cy="21" r="3.500"/><circle cx="30" cy="21" r="3.500"/></svg>
+  <h1>GhostBugs</h1>
+  <p>Real security flaws with no CVE number.</p>
+</header>
+<main>
+  <p id="warn" class="warn" role="alert" hidden></p>
+  <details id="status"><summary id="statusline">Loading the list…</summary><ul id="states"></ul></details>
+
+  <div class="eyes" role="group" aria-label="Choose a view">
+    <button type="button" id="scanner" aria-pressed="false"><b>0</b><span>Seen by a scanner that only knows CVE numbers</span></button>
+    <button type="button" id="ghost" aria-pressed="true"><b id="total">…</b><span>Seen by GhostBugs</span></button>
+  </div>
+
+  <label class="run" for="run">What do you run?
+    <input id="run" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="nokogiri, grav, OpenBSD" aria-describedby="runhelp"></label>
+  <p id="runhelp" class="dim">Type product names separated by commas. What you type stays in your browser.</p>
+  <div id="filters" role="group" aria-label="Filter the list">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="new" aria-pressed="false">New today</button>
+    <button type="button" data-f="high" aria-pressed="false">High and critical</button>
+    <button type="button" data-f="exploit" aria-pressed="false">Exploit is public</button>
+    <button type="button" data-f="nologin" aria-pressed="false">No login needed</button>
+  </div>
+  <p id="shown" class="dim" role="status"></p>
+  <ul id="list" tabindex="-1"></ul>
+  <button type="button" id="more" hidden>Show more</button>
+  <p class="dim">The list covers the last 90 days, or 18 months for flaws with a public Metasploit exploit. Older ones are in the <a href="data/archive.json">archive file</a>.</p>
+
+  <section aria-labelledby="h-got"><h2 id="h-got">Got its number</h2>
+    <p class="dim">Flaws that received a CVE after we listed them.</p><ul id="numbered" class="rows"></ul></section>
+
+  <section aria-labelledby="h-wait"><h2 id="h-wait">The waiting room</h2>
+    <p class="dim" id="waitnote"></p>
+    <table id="waiting"><thead><tr><th scope="col">Vendor</th><th scope="col">Score</th><th scope="col">Reported</th></tr></thead><tbody></tbody></table>
+    <button type="button" id="waitmore" hidden>Show all</button></section>
+
+  <section aria-labelledby="h-mail"><h2 id="h-mail">Heard on the mailing list</h2>
+    <p class="dim">Messages from the last 14 days on oss-security that mention a missing or requested CVE. Some may have one by now.</p><ul id="mail" class="rows"></ul></section>
+
+  <section aria-labelledby="h-src"><h2 id="h-src">Where the ghosts are found</h2><ul id="sources"></ul></section>
+
+  <section aria-labelledby="h-lim"><h2 id="h-lim">What this list cannot tell you</h2>
+    <p>A CVE may exist that we did not find, so always check the original. We look in the source itself, in GitHub's advisory database and in OSV. Flaws without an advisory ID can only be checked in the source.</p>
+    <p>Severity, fixed versions and "no login needed" come from the source. When it does not say, neither do we. A product missing from this list is not proof that it is safe.</p></section>
+</main>
+<footer>
+  <p>Created by Pratik</p>
+  <p>Free and open source: <a href="https://github.com/indocanadian416/GhostBugs">code and data on GitHub</a>. <a href="https://github.com/indocanadian416/GhostBugs/blob/main/docs/SOURCES.md">Sources, terms and credit</a>. Independent and not affiliated with any source.</p>
+</footer>
+<noscript><p class="warn">This page needs JavaScript to show the list.</p></noscript>
+</body>
+</html>
